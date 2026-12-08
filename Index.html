@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARAL AI - Smart Life Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<script src="./script.js" defer></script>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">SARAL <span>AI.</span></a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#about">About</a>
+      </nav>
+      <a href="#assistant" class="nav-cta">Open Assistant</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <p class="tagline">AI for everyday clarity</p>
+      <h1>Make Your Life <span>Simple With AI.</span></h1>
+      <p class="description">
+        Understand difficult information, translate languages naturally, and get
+        clear step-by-step guidance with your personal AI assistant.
+      </p>
+      <div class="hero-actions">
+        <a href="#assistant" class="start-btn">Get Started →</a>
+        <a href="#features" class="secondary-btn">Explore Features</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-kicker">Core capabilities</p>
+      <h2>What Can SARAL AI Do?</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-index">01. Clarity</span>
+          <h3>Document Simplifier</h3>
+          <p>Understand difficult legal, bank, or medical documents in plain words.</p>
+          <button type="button" onclick="selectFeature('explain')">Try Now</button>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-index">02. Language</span>
+          <h3>Smart Translator</h3>
+          <p>Translate notices and text into natural Hindi, Hinglish, or English.</p>
+          <button type="button" onclick="selectFeature('translate')">Try Now</button>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-index">03. Action</span>
+          <h3>Action Planner</h3>
+          <p>Convert confusing instructions into easy, ordered steps.</p>
+          <button type="button" onclick="selectFeature('guide')">Try Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="assistant" id="assistant">
+    <div class="container">
+      <div class="assistant-box">
+        <h2>Ask SARAL AI</h2>
+        <p class="assistant-sub">Select a mode, pick your output language, and paste your text below.</p>
+
+        <div class="controls-row">
+          <div class="field">
+            <label for="feature">Mode</label>
+            <select id="feature">
+              <option value="explain">Explain Document</option>
+              <option value="translate">Translate Language</option>
+              <option value="guide">Create Action Steps</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="language">Output Language</label>
+            <select id="language">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+              <option value="Marathi">Marathi</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Bengali">Bengali</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tone">Clarity Style</label>
+            <select id="tone">
+              <option value="simple">Everyday Simple</option>
+              <option value="concise">Concise Bullets</option>
+              <option value="structured">Detailed Structured</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="samples-row">
+          <span>Quick examples:</span>
+          <button type="button" class="sample-btn" onclick="loadSample('explain')">Rent Notice</button>
+          <button type="button" class="sample-btn" onclick="loadSample('translate')">Clinic Note</button>
+          <button type="button" class="sample-btn" onclick="loadSample('guide')">Passport Steps</button>
+        </div>
+
+        <label for="userInput" class="sr-only">Your question or text</label>
+        <textarea id="userInput" rows="6" placeholder="Enter your question, document clause, or text here..."></textarea>
+
+        <div class="meta-bar">
+          <span id="charCount">0 characters</span>
+          <button type="button" class="text-btn" onclick="clearInput()">Clear</button>
+        </div>
+
+        <button type="button" id="generateBtn">Generate with AI</button>
+
+        <div class="result-header">
+          <span>AI Response</span>
+          <div class="result-actions">
+            <button type="button" id="speakBtn" onclick="speakResult()" disabled>Listen</button>
+            <button type="button" id="copyBtn" onclick="copyResult()" disabled>Copy</button>
+          </div>
+        </div>
+
+        <div id="result" aria-live="polite">
+          Your AI response will appear here.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="about">
+    <div class="container footer-inner">
+      <div>
+        <h2>SARAL <span>AI.</span></h2>
+        <p>Technology for Everyone. A Better Tomorrow.</p>
+      </div>
+      <p class="copyright">© 2026 SARAL AI</p>
+    </div>
+  </footer>
+
+ 
+</body>
+</html>
